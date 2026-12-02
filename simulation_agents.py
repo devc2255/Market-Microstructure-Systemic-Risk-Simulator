@@ -67,7 +67,7 @@ class OptionsMarketMaker:
             delta_long_call = OptionsPricer.call_delta(S, self.long_call_strike, 0.25, 0.02, sigma)
             
             # Net delta includes spot inventory (1 share = 1 delta)
-            portfolio_delta = delta_short_put + delta_long_call + self.spot_inventory
+            portfolio_delta = delta_short_put + delta_long_call + (self.spot_inventory/100.0)
             
             # Dynamic Delta-Band Hedging: Tolerance shrinks as volatility rises
             tau = max(0.05, 0.5 - (sigma * 0.5)) 
