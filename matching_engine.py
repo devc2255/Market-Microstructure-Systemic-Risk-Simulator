@@ -40,8 +40,7 @@ class MatchingEngine:
         dJ = 0.0
         if self.shock_active:
             dJ = np.random.uniform(-0.08, -0.05) # Severe -5% to -8% drop
-            self.shock_active = False 
-            self.sigma *= 2.5 # Instantaneous volatility surface expansion
+            self.shock_active = False
 
         # 3. Endogenous Procyclicality (Delta-Hedge Impact)
         # MM selling absorbs liquidity, pushing drift downward
