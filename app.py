@@ -21,7 +21,7 @@ from data_ingestion import PolygonMarketData
 
 # Configure Streamlit Page
 st.set_page_config(page_title="Systemic Risk Sandbox", layout="wide", initial_sidebar_state="expanded")
-st.title("🏛️ Market Microstructure & Systemic Risk Simulator")
+st.title("🏛️ Market Microstructure Systematic Risk Simulator")
 st.markdown("A quantitative microstructure simulation analyzing procyclical AI feedback loops and dynamic delta-hedging cascades.")
 
 # 1. Initialize session state early
@@ -302,14 +302,14 @@ if st.session_state.get('sim_running', False):
         
         engine.step(mm_sell_volume)
 
-        current_vol = 100 + abs(mm_sell_volume * 10) if mm_sell_volume < 0 else 100 + (S * 0.1)
+        current_vol = 100 + abs(mm_sell_volume * 10) if mm_sell_volume > 0 else 100 + (S * 0.1)
         vol_color = '#FF3366' if mm_sell_volume < 0 else '#00FF99'
         st.session_state.vol_history.append(current_vol)
         st.session_state.vol_colors.append(vol_color)
         
         if i % 20 == 0 or i == 799:
             
-            if mm.active_collar and mm_sell_volume < 0:
+            if mm.active_collar and mm_sell_volume > 0:
                 telemetry_box.warning(f"📉 **Quant Agent:** Buying Puts!\n\n🔥 **Market Maker:** Hedging! Shorting {abs(mm_sell_volume):.2f} shares!")
             elif nlp.sentiment_score == -1.0:
                 telemetry_box.error("🚨 **NLP Agent:** Panic detected! Triggering market shock.")
