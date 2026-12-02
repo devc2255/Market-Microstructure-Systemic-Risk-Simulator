@@ -303,7 +303,7 @@ if st.session_state.get('sim_running', False):
         engine.step(mm_sell_volume)
 
         current_vol = 100 + abs(mm_sell_volume * 10) if mm_sell_volume > 0 else 100 + (S * 0.1)
-        vol_color = '#FF3366' if mm_sell_volume < 0 else '#00FF99'
+        vol_color = '#FF3366' if mm_sell_volume > 0 else '#00FF99'
         st.session_state.vol_history.append(current_vol)
         st.session_state.vol_colors.append(vol_color)
         
